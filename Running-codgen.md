@@ -21,13 +21,13 @@ The optional file map should be structured as follows:
 >   "name_of_property_in_json_data_file": {
 >
 >     "name_of_property_in_template": {
-
+>
 >        "value_in_json_data_file": "value_to_be_printed_into_template"
-
+>
 >     }
-
+>
 >   }
-
+>
 > }
 
 # Template File
@@ -35,6 +35,7 @@ The optional file map should be structured as follows:
 ## Inserting a Value
 
 To insert a string value from the json simply surround the json key identifier or it's translation with double angle brackets
+
 > {{JsonPropertyName}} 
 
 Currently you may not add spaces.

@@ -17,11 +17,17 @@ Data should be structured such that each template should correspond to a named a
 # Json Map File 
 The optional file map should be structured as follows:
 > {
+>
 >   "name_of_property_in_json_data_file": {
+>
 >     "name_of_property_in_template": {
+
 >        "value_in_json_data_file": "value_to_be_printed_into_template"
+
 >     }
+
 >   }
+
 > }
 
 # Template File

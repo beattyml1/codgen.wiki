@@ -10,7 +10,7 @@ Valid json key characters are: digits, letters, and underscores. In addition spa
 
 To have a key translated to a variety of casings/naming standards and having pluralized forms add simply uses spaces instead of camel casing or underscoring. To have this done to the value start the key with an '@' and leave spaces as mentioned previously in the actual value. To indicate that the value is plural and should be converted to singular instead add '#plural' onto the end.
 
-Data should be structured such that each template should correspond to a named array of objects accept template root which corresponds to the root json object. Each object in the array should contain the properties it will inject into the template. Each template inherits data properties from it's parent unless they get overridden at a deeper level
+Data should be structured such that each template should correspond to a named array of objects except template root which corresponds to the root json object. Each object in the array should contain the properties it will inject into the template. Each template inherits data properties from it's parent unless they get overridden at a deeper level
 
 # Json Map File 
 The optional file map should be structured as follows:

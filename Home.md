@@ -44,6 +44,10 @@ To switch  a line on and off based of a boolean from json use the following synt
 
 > Some Text I want to switch on or off ##:JsonPropertyName?
 
+You can also negate the value using '!'
+
+> Some Text I want to switch on or off ##:!JsonPropertyName?
+
 ## Sub Templates
 
 To start a template
@@ -53,4 +57,6 @@ To start a template
 To End a template
 
 > <<< end NameOfJsonArray >>>
+
+Each template tag must be alone (other than whitespace) on a line.
 

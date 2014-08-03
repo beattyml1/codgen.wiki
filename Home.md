@@ -1,7 +1,7 @@
 Usage:
 > ruby codgen.rb config_json_path
 
-codgen takes the data pointed to by json_data_file_path adds any style automation and does any value mapping if a json map file is provided and injects that data into the template and outputs it to output_file_path.
+codgen takes a config that points at a config that provides a json map, a set of templates, and a json data file or object. It takes the json data adds any style automation and does any value mapping if a json map file is provided and injects that data into the templates and outputs the results to the specified paths.
 
 # Json Config File
 

@@ -1,5 +1,5 @@
 Usage:
-> ruby codgen.rb json_data_file_path template_file_path output_file_path [json_map_file_path]
+> ruby codgen.rb config_json_path
 
 codgen takes the data pointed to by json_data_file_path adds any style automation and does any value mapping if a json map file is provided and injects that data into the template and outputs it to output_file_path.
 

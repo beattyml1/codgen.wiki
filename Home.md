@@ -1,5 +1,5 @@
 Usage:
-> ruby codgen.rb config_json_path
+> codgen.rb config.json
 
 codgen takes a config that points at a config that provides a json map, a set of templates, and a json data file or object. It takes the json data adds any style automation and does any value mapping if a json map file is provided and injects that data into the templates and outputs the results to the specified paths.
 
@@ -41,42 +41,4 @@ The optional file map should be structured as follows:
 > }
 
 # Template File
-
-## Inserting a Value
-
-To insert a string value from the json simply surround the json key identifier or it's translation with double angle brackets
-
-> {{JsonPropertyName}} 
-
-Currently you may not add spaces.
-
-## Switching a Line On and Off
-
-To switch  a line on and off based of a boolean from json use the following syntax
-
-> Some Text I want to switch on or off ##:JsonPropertyName?
-
-You can also negate the value using '!'
-
-> Some Text I want to switch on or off ##:!JsonPropertyName?
-
-## Sub Templates
-
-To start a template
-
-> <<< start NameOfJsonArray >>>
-
-To End a template
-
-> <<< end NameOfJsonArray >>>
-
-Each template tag must be alone (other than whitespace) on a line.
-
-## Macros
-To quickly reuse a piece of text you can define a macro as follows:
-
-> ~~MacroName: MacroText{{WithValueInserted}}
-
-A macro is always on one line and leading and trailing whitespace are trimmed 
-
-To insert the macro just do an insert using the macro name as the identifier
+For right now templates are mustache files. We're working on making it so that you can use whatever you want though :)

@@ -27,6 +27,7 @@ Data should be structured such that each template should correspond to a named a
 
 # Json Map File 
 The optional file map should be structured as follows:
+````json
 > {
 >
 >   "name_of_property_in_json_data_file": {
@@ -40,7 +41,7 @@ The optional file map should be structured as follows:
 >   }
 >
 > }
-
+````
 # Template File
 Template files can be mustache or handlebars templates, or you can just have a file copied verbatim. To access naming/casing standards translation and pluralizations in mustache and handlebars templates use the following syntax if it is a two word key
 

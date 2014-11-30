@@ -5,7 +5,8 @@ codgen takes a config that points at a config that provides a json map, a set of
 
 # Json Config File
 
-The config json file should be a valid json file. The root object has three properties:
+The config json file should be a valid json file. In order for it to be called using the directory it should be named config.json. 
+The root object has three properties:
 * map: A string pointing to a map json file or a json object containing the map data
 * templates: An array containing the template object
 * data: A string pointing to a data json file or a json object containing the data
@@ -18,7 +19,7 @@ The template objects have the following properties:
 # Json Data File
 The json data file should be a valid json file. The data in the json root node will correspond to the root template of the template file unless otherwise specified in the config.
 
-Valid json key characters are: digits, letters, and underscores. In addition space, '#', '$' and '@' are special characters that you can use in your identifier to give specific meanings. 
+Valid json key characters are: digits, letters, and underscores. In addition space, '#', '$', and '@' are special characters that you can use in your identifier to give specific meanings. 
 
 To have a key translated to a variety of casings/naming standards and having pluralized forms add simply uses spaces instead of camel casing or underscoring. To have this done to the value start the key with an '@' and leave spaces as mentioned previously in the actual value. To indicate that the value is plural and should be converted to singular instead add '#plural' onto the end. For single word keys where you wish to have the key translated but not the value you can start the key with a '$'.
 
@@ -41,4 +42,36 @@ The optional file map should be structured as follows:
 > }
 
 # Template File
-For right now templates are mustache files. We're working on making it so that you can use whatever you want though :)
+Template files can be mustache or handlebars templates, or you can just have a file copied verbatim. To access naming/casing standards translation and pluralizations in mustache and handlebars templates use the following syntax if it is a two word key
+
+    {{MyVar}}
+    {{myVar}}
+    {{my_var}}
+    {{MY_VAR}}
+    {{MyVars}}
+    {{myVars}}
+    {{my_vars}}
+    {{MY_VARS}}
+
+Or if it is a single word key to be specific:
+
+    {{MyVar?CapCamel}}
+    {{myVar?camelCase}}
+    {{my_var?underscored}}
+    {{MY_VAR?CAPS_UNDERSCORE}}
+    {{MyVars?CapCamel}}
+    {{myVars?camelCase}}
+    {{my_vars?underscored}}
+    {{MY_VARS?CAPS_UNDERSCORE}}
+
+If there is ambiguity between plural and singular key:
+
+    {{MyVar?CapCamel?singular}}
+    {{myVar?camelCase?singular}}
+    {{my_var?underscored?singular}}
+    {{MY_VAR?CAPS_UNDERSCORE?singular}}
+    {{MyVars?CapCamel?plural}}
+    {{myVars?camelCase?plural}}
+    {{my_vars?underscored?plural}}
+    {{MY_VARS?CAPS_UNDERSCORE?plural}}
+

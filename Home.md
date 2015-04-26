@@ -7,9 +7,9 @@ codgen takes a config that points at a config that provides a json map, a set of
 
 The config json file should be a valid json file. In order for it to be called using the directory it should be named config.json. 
 The root object has three properties:
-* map: A string pointing to a map json file or a json object containing the map data
+* map: A a file path string pointing to a map json file or a json object containing the map data
 * templates: An array containing the template object
-* data: A string pointing to a data json file or a json object containing the data
+* data: A path or url string pointing to a data json file either on the user's filesystem or on the internet or a json object containing the data
 
 The template objects have the following properties:
 * in: The template file to be processed
